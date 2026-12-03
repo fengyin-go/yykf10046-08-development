@@ -15,6 +15,21 @@
       </div>
     </header>
 
+    <RouterLink
+      v-if="meta.key === 'review' || meta.key === 'feedback'"
+      class="continuation-entry"
+      :to="'/continuation'"
+      data-testid="review-continuation-entry"
+    >
+      <span class="ce-title">复核续办联</span>
+      <span class="ce-text">
+        {{ meta.key === 'review'
+          ? '预测证据更新后接着办理：提交改类意见、查询决定是否生效、签发纠错凭据、跟踪异地领取/断线回交/签收与唯一确认。'
+          : '纠错工作台续办入口：核对原请求实际位置、补齐已领取动作签收、回交迟到结果、凭凭据唯一确认；未领且凭据失效的回到待核对。' }}
+      </span>
+      <span class="ce-go">进入续办联 →</span>
+    </RouterLink>
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -192,3 +207,44 @@ async function reload() {
 
 onMounted(reload)
 </script>
+
+<style scoped>
+.continuation-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  background: linear-gradient(90deg, #eaf3ee, #f7faf8);
+  border: 1px solid #b9cfc2;
+  border-left: 4px solid #175849;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #192e27;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+.continuation-entry:hover {
+  box-shadow: 0 6px 18px rgb(23 60 50 / 12%);
+  transform: translateY(-1px);
+}
+.ce-title {
+  font-weight: 800;
+  font-size: 15px;
+  color: #173c32;
+  white-space: nowrap;
+}
+.ce-text {
+  flex: 1;
+  min-width: 240px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #475569;
+}
+.ce-go {
+  font-size: 13px;
+  font-weight: 700;
+  color: #175849;
+  white-space: nowrap;
+}
+</style>
